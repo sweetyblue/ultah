@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cie ultah</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#dfefff,#f7fbff);
+    overflow-x:hidden;
+    overflow-y:auto;
+    min-height:100vh;
+}
+
+/* LOADING */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#06263b;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:100;
+    animation:fadeOut 1s ease forwards;
+    animation-delay:3s;
+}
+
+.loading-text{
+    font-size:2rem;
+    font-family:cursive;
+    margin-bottom:20px;
+}
+
+.bar{
+    width:220px;
+    height:4px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    background:white;
+    animation:load 3s linear forwards;
+}
+
+@keyframes load{
+    to{ width:100%; }
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* PAGE */
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:350px;
+    /* PERBAIKAN: hapus overflow:hidden, pakai overflow-y:auto agar gallery bisa muncul */
+    overflow-y:auto;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    border-radius:30px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    position:relative;
+    animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.title{
+    color:#2b4c7e;
+    font-size:2rem;
+    margin-bottom:15px;
+    font-family:cursive;
+}
+
+.line{
+    width:80px;
+    height:3px;
+    background:#7dafff;
+    margin:10px auto 25px;
+    border-radius:20px;
+}
+
+.text{
+    color:#4d5b70;
+    line-height:1.8;
+    font-size:0.95rem;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    background:#2f6fff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1rem;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* FLOATING HEART */
+.heart{
+    position:fixed;
+    color:white;
+    animation:float 5s linear infinite;
+    opacity:0.6;
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes float{
+    from{ transform:translateY(100vh); }
+    to{ transform:translateY(-120vh); }
+}
+
+/* GALLERY */
+.gallery{
+    display:none;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    margin-top:10px;
+}
+
+.music{
+    margin-top:20px;
+    font-size:14px;
+    color:#666;
+}
+
+/* BALLOON PAGE */
+#balloonPage{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#9fd3ff,#ffffff);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+    z-index:999;
+}
+
+.wishText{
+    color:white;
+    font-size:3rem;
+    z-index:2;
+    text-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.wishSub{
+    margin-top:15px;
+    color:white;
+    font-size:1.2rem;
+    z-index:2;
+}
+
+/* BALLOON */
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    animation:fly 10s linear infinite;
+}
+
+.balloon::after{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:white;
+    left:50%;
+    top:100px;
+}
+
+@keyframes fly{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(-130vh); }
+}
+
+</style>
+</head>
+
+<!-- BALLOON PAGE -->
+<div id="balloonPage">
+    <h1 class="wishText">HAPPY 20 💙</h1>
+    <p class="wishSub">Semoga semua impianmu tercapai ✨</p>
+</div>
+
+<body>
+
+<!-- PERBAIKAN: hanya satu audio dengan id="bgm", tanpa controls hidden -->
+<audio id="bgm" loop>
+    <source src="lagu.mp3" type="audio/mp3">
+</audio>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-text">Loading, please wait...</div>
+    <div class="bar">
+        <div class="fill"></div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+<div class="card">
+
+    <div class="title">Dear Ibad</div>
+    <div class="line"></div>
+
+    <div class="text" id="message">
+        Happy Birthday Ibad✨<br><br>
+        Di hari spesial ini, aku cuma mau bilang
+        terima kasih karena sudah hadir dan bertahan sejauh ini.
+        Semoga semua harapanmu tercapai,
+        selalu bahagia,
+        dan tetap jadi orang hebat yang aku kenal 💙
+    </div>
+
+    <button id="nextBtn" onclick="startExperience()">
+        Next ♡
+    </button>
+
+    <div class="gallery" id="gallery">
+        <div class="title" style="font-size:1.7rem;">Moments 📸</div>
+        <img class="photo" src="foto1.jpeg">
+        <div class="music">🎵 Happy Birthday To You</div>
+        <button onclick="showBalloons()">Open Last Surprise 🎈</button>
+    </div>
+
+</div>
+</div>
+
+<script>
+
+// Floating hearts
+for(let i = 0; i < 20; i++){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+}
+
+function startExperience(){
+    document.getElementById("message").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("gallery").style.display = "block";
+
+    // PERBAIKAN: ambil audio yang sudah ada, langsung play
+    const music = document.getElementById("bgm");
+    music.volume = 1;
+
+    let playPromise = music.play();
+
+    if(playPromise !== undefined){
+        playPromise.then(() => {
+            console.log("Audio berhasil diputar");
+        }).catch(error => {
+            console.warn("Autoplay diblokir:", error);
+            // Tampilkan tombol play manual sebagai fallback
+            const fallback = document.createElement("button");
+            fallback.textContent = "▶ Tap untuk putar musik 🎵";
+            fallback.style.marginTop = "10px";
+            fallback.style.background = "#ff6b9d";
+            fallback.onclick = () => {
+                music.play();
+                fallback.remove();
+            };
+            document.getElementById("gallery").appendChild(fallback);
+        });
+    }
+}
+
+function showBalloons(){
+    document.getElementById("balloonPage").style.display = "flex";
+
+    for(let i = 0; i < 25; i++){
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        balloon.style.animationDelay = (Math.random() * 3) + "s";
+
+        const colors = ["#ff4d6d","#4d96ff","#ffd93d","#6bcB77","#ff8fab"];
+        balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        document.getElementById("balloonPage").appendChild(balloon);
+    }
+}
+
+</script>
+</body>
+</html>
